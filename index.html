@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriBazaar - Summer Vegetables</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>AgriBazaar</h1>
+    </header>
+    <main class="product-list">
+        <h2>Available Products</h2>
+        <div class="products">
+            <script>
+                let summerVegetables = [
+                    { name: "Onion", image: "onion.jpg" },
+                    { name: "Potato", image: "potato.png" },
+                    { name: "Tomato", image: "tomatoes.jpg" },
+                    { name: "Okra (Lady Finger)", image: "lady finger.jpg" },
+                    { name: "Bitter Gourd", image: "bitter gourd.png" },
+                    { name: "Raddish", image: "raddish.jpg" },
+                    { name: "Bottle Gourd", image: "bottle gourd.png" },
+                    { name: "Brinjal", image: "brinjal.jpg" },
+                    { name: "Cabbage", image: "cabbage.png" },
+                    { name: "Capsicum", image: "capsicum.jpg" },
+                    { name: "Cauliflower", image: "cauliflower.png" },
+                    { name: "Cucumber", image: "cucumber.png" },
+                    { name: "Drumstick", image: "drumstick.png" },
+                    { name: "Garlic", image: "garlic.png" },
+                    { name: "Ginger", image: "ginger.jpg" },
+                 
+                ];
+
+                let container = document.querySelector(".products");
+                summerVegetables.forEach(veg => {
+                    container.innerHTML += `
+                        <div class="product-card">
+                            <img src="${veg.image}" alt="${veg.name}">
+                            <h3>${veg.name}</h3>
+                            <a href="dealers.html?veg=${encodeURIComponent(veg.name)}">
+                                <button class="buy-btn">Select</button>
+                            </a>
+                        </div>
+                    `;
+                });
+            </script>
+        </div>
+    </main>
+</body>
+</html>

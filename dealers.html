@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri BaaZar - Dealers</title>
+    <link rel="stylesheet" href="dealers.css">
+</head>
+<body>
+    
+    <!-- Top Header -->
+    <header>
+        <h1>Agri BaaZar - Dealers</h1>
+    </header>
+
+    <div class="container">
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" id="search" placeholder="🔍 Search Dealers..." onkeyup="filterDealers()">
+        </div>
+
+        <!-- Dealer List -->
+        <div id="dealers-list">
+            <div class="dealer-card">
+                <img src="dealer1.jpg" alt="Dealer 1">
+                <div class="dealer-info">
+                    <h2>Green Farms Traders</h2>
+                    <p>📍 5 km away</p>
+                    <button onclick="window.location.href='dealerDets.html?id=1'">View Details</button>
+                </div>
+            </div>
+
+            <div class="dealer-card">
+                <img src="dealer2.jpg" alt="Dealer 2">
+                <div class="dealer-info">
+                    <h2>Organic Harvest Ltd.</h2>
+                    <p>📍 8 km away</p>
+                    <button onclick="window.location.href='dealerDets.html?id=2'">View Details</button>
+                </div>
+            </div>
+
+            <div class="dealer-card">
+                <img src="dealer3.jpg" alt="Dealer 3">
+                <div class="dealer-info">
+                    <h2>Farmers Direct Market</h2>
+                    <p>📍 10 km away</p>
+                    <button onclick="window.location.href='dealerDets.html?id=3'">View Details</button>
+                </div>
+            </div>
+
+            <div class="dealer-card">
+                <img src="dealer4.png" alt="Dealer 4">
+                <div class="dealer-info">
+                    <h2>Fresh Veg Distributors</h2>
+                    <p>📍 12 km away</p>
+                    <button onclick="window.location.href='dealerDets.html?id=4'">View Details</button>
+                </div>
+            </div>
+
+            <div class="dealer-card">
+                <img src="dealer5.png" alt="Dealer 5">
+                <div class="dealer-info">
+                    <h2>Eco Organic Suppliers</h2>
+                    <p>📍 15 km away</p>
+                    <button onclick="window.location.href='dealerDets.html?id=5'">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterDealers() {
+            const input = document.getElementById("search").value.toLowerCase();
+            const dealers = document.querySelectorAll(".dealer-card");
+
+            dealers.forEach(dealer => {
+                if (dealer.innerText.toLowerCase().includes(input)) {
+                    dealer.style.display = "flex";
+                } else {
+                    dealer.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

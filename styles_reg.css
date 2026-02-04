@@ -1,0 +1,194 @@
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:sans-serif;
+}
+
+.container {
+    position:relative;
+    width:90%;
+    max-width:1200px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:flex-start;
+    flex-direction:column;
+    margin-left:-200px;
+    padding-left:0;
+    margin-top:-50px; /* Moves the registration box up */
+}
+
+.registration-box {
+    background:white; /* Removed transparency */
+    padding:20px;
+    margin:10px auto; /* Reduced margin to move it up */
+    width:50%;
+    max-width:600px;
+    border-radius:8px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family:Arial,sans-serif;
+    background-image:url("img.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    flex-direction:column;
+}
+
+select {
+    width:100%;
+    padding:10px;
+    border:2px solid #ccc;
+    border-radius:5px;
+    background-color:white;
+    cursor:pointer;
+    transition:all 0.3s ease-in-out;
+}
+
+select:hover, select:focus {
+    border-color:#2E7D32;
+    box-shadow:0px 0px 8px rgba(46,125,50,0.5);
+}
+
+input:not([type="radio"]), select, button {
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    background-color:white;
+    cursor:pointer;
+    transition:all 0.3s ease-in-out;
+}
+
+input:not([type="radio"]):hover, input:not([type="radio"]):focus,
+select:hover, select:focus,
+button:hover, button:focus {
+    border-color:#2E7D32;
+    box-shadow:0px 0px 8px rgba(46,125,50,0.5);
+}
+
+button {
+    background-color:#2E7D32;
+    color:white;
+    font-weight:bold;
+    border:none;
+    cursor:pointer;
+    margin-top:20px;
+    font-size:16px;
+}
+
+button:hover {
+    background-color:#1B5E20;
+    transform:scale(1.05);
+}
+
+.gender-container {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.gender-container input[type="radio"] {
+    margin-right:5px;
+}
+
+.gender-container label {
+    display:flex;
+    align-items:center;
+    font-weight:bold;
+}
+
+h2, p {
+    text-align:center;
+    margin-bottom:10px;
+}
+
+h2 {
+    color:#2E7D32;
+    font-size:22px;
+}
+
+label {
+    font-weight:bold;
+    margin-top:10px;
+    color:#4A4A4A;
+}
+
+.name-container {
+    display:flex;
+    gap:10px;
+    width:100%;
+}
+
+.name-container input {
+    flex:1;
+}
+
+button {
+    width:100%;
+    padding:10px;
+    border-radius:5px;
+}
+
+.login-text {
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.login-text a {
+    color:#2E7D32;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.login-text a:hover {
+    text-decoration:underline;
+}
+
+.header {
+    position:relative;
+    width:100%;
+    background:rgba(46,125,50,0.9);
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:flex-end; /* Align "AgriBazaar" to the right */
+    align-items:center;
+    padding-right:20px; /* Space from the right edge */
+}
+
+.header h1 {
+    font-size:32px;
+    font-weight:bold;
+    margin:0;
+}
+
+@media (max-width:900px) {
+    .container {
+        flex-direction:column;
+    }
+
+    .registration-box {
+        width:90%;
+    }
+
+    .header {
+        position:static;
+        text-align:center;
+        width:100%;
+        justify-content:center;
+    }
+}
+
+input[type="password"] {
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dealer Details</title>
+    <link rel="stylesheet" href="dealerDets.css">
+</head>
+<body>
+    <header style="text-align: center; padding: 15px; background-color: #1b5e20; color: white;">
+        <h1 style="margin: 0; font-size: 32px;">Agri BaaZar - Dealer Details</h1>
+    </header>
+    <div class="container">
+        <h1 id="dealer-name">Dealer Name</h1>
+        <p><strong>📞 Contact:</strong> <span id="dealer-contact"></span></p>
+        <p><strong>💰 Rate per kg:</strong> ₹<span id="dealer-price"></span></p>
+        <p><strong>⏳ Expected Purchase Time:</strong> <span id="dealer-time"></span> hours</p>
+
+        <button class="compare-btn" id="compare-btn">📊 Compare Prices</button>
+    </div>
+
+    <script>
+        // Hardcoded dealer data
+        const dealers = {
+            "1": { name: "Green Farms Traders", contact: "+91 9876543210", price: 50, time: 12 },
+            "2": { name: "Organic Harvest Ltd.", contact: "+91 9123456789", price: 55, time: 10 },
+            "3": { name: "Farmers Direct Market", contact: "+91 9988776655", price: 52, time: 8 },
+            "4": { name: "Fresh Veg Distributors", contact: "+91 8765432109", price: 48, time: 15 },
+            "5": { name: "Eco Organic Suppliers", contact: "+91 9234567890", price: 60, time: 9 }
+        };
+
+        // Extract dealer ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const dealerId = params.get("id");
+
+        // Populate page with dealer data
+        if (dealers[dealerId]) {
+            document.getElementById("dealer-name").textContent = dealers[dealerId].name;
+            document.getElementById("dealer-contact").textContent = dealers[dealerId].contact;
+            document.getElementById("dealer-price").textContent = dealers[dealerId].price;
+            document.getElementById("dealer-time").textContent = dealers[dealerId].time;
+        } else {
+            document.querySelector(".container").innerHTML = "<h2>Dealer Not Found</h2>";
+        }
+
+        // Redirect to compare page
+        document.getElementById("compare-btn").addEventListener("click", function () {
+            window.location.href = `compare.html?dealer=${dealerId}`;
+        });
+    </script>
+</body>
+</html>

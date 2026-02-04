@@ -1,0 +1,265 @@
+
+ 
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Agri BaaZaar</title>
+        
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="logo.jpeg"> 
+    
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+        <!-- Custom Styles -->
+        <link rel="stylesheet" href="style_homepage.css">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    </head>
+    
+<body>
+
+   <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container d-flex justify-content-between align-items-center w-100">
+        <!-- Logo on the Left -->
+        <a class="navbar-brand" href="#">
+            <img src="logo.jpeg" alt="Agri BaaZaar Logo" width="50" height="50">
+        </a>
+
+        <!-- Centered Brand Name -->
+        <span class="navbar-title text-white fw-bold">Agri BaaZaar</span>
+
+        <!-- Menu Icon on the Right -->
+        <button id="menuToggle" class="btn btn-light">
+            <i class="fas fa-align-right"></i><!-- FontAwesome Icon -->
+        </button>
+    </div>
+
+    <!-- Hidden Navigation Menu -->
+    <div id="navMenu" class="nav-menu">
+        <ul class="nav-list">
+            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> About Us</a></li>
+            <li><a href="index.html"><i class="fas fa-shopping-cart"></i> Buy/Sell</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+            <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            <li><a href="registration.html"><i class="fas fa-user-plus"></i> Register</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const menuToggle = document.getElementById("menuToggle");
+        const navMenu = document.getElementById("navMenu");
+    
+        // Toggle menu on button click
+        menuToggle.addEventListener("click", function(event) {
+            event.stopPropagation();
+            navMenu.style.display = navMenu.style.display === "block" ? "none" : "block";
+        });
+    
+        // Close menu when clicking outside
+        document.addEventListener("click", function(event) {
+            if (!navMenu.contains(event.target) && event.target !== menuToggle) {
+                navMenu.style.display = "none";
+            }
+        });
+    });
+    </script>
+    <script>
+      async function checkLoginStatus() {
+    let response = await fetch("http://localhost/project/session.php");
+    let result = await response.json();
+
+    let authLink = document.getElementById("authLink");
+    if (result.status === "logged_in") {
+        authLink.innerHTML = `<a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>`;
+    } else {
+        authLink.innerHTML = `<a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                              <a href="registration.html"><i class="fas fa-user-plus"></i> Register</a>`;
+    }
+}
+
+        checkLoginStatus();
+    </script>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-center">
+        <h1 class="animate-text">Welcome to Agri BaaZaar</h1>
+        <p>Connecting Farmers with Trusted Dealers</p>
+        
+    </header>
+
+    <!-- About Us Section -->
+<section id="about" class="container text-center mt-5">
+    <h2 class="fade-in fw-bold mb-4" data-aos="fade-up">About Agri BaaZaar</h2>
+    
+    <p>Agribazaar is an online platform designed to empower farmers by connecting them with a wide network of dealers.
+     Our aim is to ensure that farmers receive fair compensation for their hard work by providing them with a marketplace that values their products.
+           With Agribazaar, farmers can easily list their products, set competitive prices, and reach out to potential buyers across various regions.
+        Dealers benefit from access to fresh and high-quality produce, enhancing their business opportunities.</p>
+
+    <h3 class="mt-4 text-success fw-bold" data-aos="fade-up" data-aos-delay="300">Why Choose Agri BaaZaar?</h3>
+    
+    <div class="row mt-3">
+        <div class="col-md-6 text-start">
+            <p data-aos="fade-right" data-aos-delay="400">✅ <strong>Fair Prices for Farmers</strong> – Farmers can list their products, set competitive prices, and sell directly to buyers, ensuring better earnings.</p>
+            <p data-aos="fade-right" data-aos-delay="500">✅ <strong>Wider Market Reach</strong> – Connect with buyers and dealers beyond local markets, expanding opportunities across multiple regions.</p>
+            <p data-aos="fade-right" data-aos-delay="600">✅ <strong>High-Quality Produce for Dealers</strong> – Dealers gain access to verified, fresh, and authentic farm produce from trusted sources.</p>
+        </div>
+        <div class="col-md-6 text-start">
+            <p data-aos="fade-left" data-aos-delay="400">✅ <strong>Secure & Seamless Transactions</strong> – Our user-friendly platform ensures smooth negotiations, secure payments, and a hassle-free experience.</p>
+            <p data-aos="fade-left" data-aos-delay="500">✅ <strong>Building a Strong Agricultural Network</strong> – We bridge the gap between producers and buyers, fostering a more sustainable and profitable ecosystem.</p>
+        </div>
+    </div>
+
+    <h3 class="mt-4 text-success fw-bold" data-aos="fade-up" data-aos-delay="700">Join the Agri Revolution!</h3>
+    <p class="lead" data-aos="fade-up" data-aos-delay="800">Whether you're a farmer looking to sell or a dealer searching for quality produce, Agri BaaZaar provides the perfect platform for growth and success.</p>
+
+    <p class="mt-3 fw-bold text-success" data-aos="zoom-in" data-aos-delay="900">📌 Sign up today and start trading smarter!</p>
+</section>
+
+<!-- Include AOS Library JS (Before Closing Body Tag) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 1500, // Slows down animation (default is 400ms)
+        easing: 'ease-in-out', // Makes animation smoother
+        once: false, // Keeps the animation happening every time you scroll
+    });
+</script>
+    <!-- Happy Users Section -->
+<section class="text-center mt-5">
+    <h2 class="fw-bold text-success" data-aos="fade-up"> Our Happy Users </h2>
+    <p class="lead text-muted" data-aos="fade-up" data-aos-delay="200">
+        Real experiences from farmers and dealers who trust Agri BaaZaar!
+    </p>
+</section>
+
+<!-- Customer Reviews Carousel -->
+<div id="customerCarousel" class="carousel slide w-75 mx-auto mt-4" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="testimonial text-center">
+                <img src="farmer1.jpg" alt="Customer 1" class="rounded-circle">
+                <h5>Anand </h5>
+                <p class="text-primary">Project Manager</p>
+                <p>“Great experience with Agri BaaZaar!”</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="testimonial text-center">
+                <img src="farmer6.jpg" alt="Customer 2" class="rounded-circle">
+                <h5>Meera bai</h5>
+                <p class="text-primary">Farmer</p>
+                <p>“Transformative for my business.”</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="testimonial text-center">
+                <img src="farmer2.jpg" alt="Customer 6" class="rounded-circle">
+                <h5>Gopal Kumar</h5>
+                <p class="text-primary">Dealer</p>
+                <p>“Found the best deals here.”</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="testimonial text-center">
+                <img src="farmer3.jpg" alt="Customer 3" class="rounded-circle">
+                <h5>Nand Kishor</h5>
+                <p class="text-primary">Farmer</p>
+                <p>“Reliable platform for farmers!”</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="testimonial text-center">
+                <img src="farmer4.jpg" alt="Customer 4" class="rounded-circle">
+                <h5>Rajesh Tiwari</h5>
+                <p class="text-primary">Farmer</p>
+                <p>“Great, but needs more expansion.”</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="testimonial text-center">
+                <img src="farmer5.jpg" alt="Customer 5" class="rounded-circle">
+                <h5>Rukmini Patel</h5>
+                <p class="text-primary">Farmer</p>
+                <p>“Simple, fair pricing, easy selling”</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Carousel Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#customerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#customerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+    <!-- Contact Us Section -->
+<section id="contact" class="container mt-5 text-center">
+    <h2 class="fw-bold text-success">We’re Here to Help!</h2>
+    <p class="lead text-muted">
+        Have a question, suggestion, or need assistance? Don’t hesitate to reach out!  
+        At <strong>Agri BaaZaar</strong>, we believe in supporting our farmers and dealers every step of the way.  
+        Your feedback and inquiries matter to us, and we’re always ready to assist.
+    </p>
+    <p class="fw-bold text-success">Let’s build a better agricultural future together! </p>
+    
+    <!-- Contact Us Link -->
+    <a href="contactUs.html" class="btn btn-success fw-bold">Get in Touch</a>
+</section>
+<!-- Contact Information Section -->
+<section id="contact-info" class="container-fluid text-center py-5">
+    <div class="container p-4 rounded">
+        <h2 class="fw-bold text-light">Our Contact Details</h2>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="icon"><i class="fa fa-map-marker" aria-hidden="true"></i></div>
+                <h4 class="mt-3 text-light fw-semibold">Our Address</h4>
+                <p class="text-secondary">53G6+JJX Shri Ramdeobaba College of Engineering and Management, Katol Rd, Lonand, Gittikhadan, Nagpur, Maharashtra 440013</p>
+            </div>
+            <div class="col-md-4">
+                <div class="icon"><i class="fa fa-envelope" aria-hidden="true"></i></div>
+                <h4 class="mt-3 text-light fw-semibold">Email</h4>
+                <p><a href="mailto:contact@agribaazaar.com" class="text-primary">contact@agribaazaar.com</a></p>
+            </div>
+            <div class="col-md-4">
+                <div class="icon"><i class="fa fa-phone" aria-hidden="true"></i></div>
+                <h4 class="mt-3 text-light fw-semibold">Phone</h4>
+                <p class="text-secondary">+91 98765 43210</p>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Footer -->
+    <footer class="bg-dark text-light text-center py-3 mt-5">
+        &copy; 2025 Agri BaaZaar. All rights reserved.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

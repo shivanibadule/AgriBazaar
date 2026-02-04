@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Comparison</title>
+    <link rel="stylesheet" href="compare.css">
+</head>
+<body>
+    <header>
+        <h1>Agri BaaZar</h1>
+    </header>
+    <div class="container">
+        <h2>Price Comparison</h12>
+        <p>Comparing prices of <strong id="selected-dealer-name"></strong> with other dealers.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Dealer Name</th>
+                    <th>Rate per kg (₹)</th>
+                </tr>
+            </thead>
+            <tbody id="price-list">
+                <!-- Price comparison list will be added here dynamically -->
+            </tbody>
+        </table>
+
+        <button onclick="window.history.back()">🔙 Back</button>
+    </div>
+
+    <script>
+        // Hardcoded dealer data
+        const dealers = {
+            "1": { name: "Green Farms Traders", price: 50 },
+            "2": { name: "Organic Harvest Ltd.", price: 55 },
+            "3": { name: "Farmers Direct Market", price: 52 },
+            "4": { name: "Fresh Veg Distributors", price: 48 },
+            "5": { name: "Eco Organic Suppliers", price: 60 }
+        };
+
+        // Get dealer ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const selectedDealerId = params.get("dealer");
+
+        // Display selected dealer's name
+        if (dealers[selectedDealerId]) {
+            document.getElementById("selected-dealer-name").textContent = dealers[selectedDealerId].name;
+
+            // Populate the table with dealer price comparisons
+            const priceList = document.getElementById("price-list");
+            Object.keys(dealers).forEach(id => {
+                if (id !== selectedDealerId) { // Exclude the selected dealer from the list
+                    const row = document.createElement("tr");
+                    row.innerHTML = `<td>${dealers[id].name}</td><td>₹${dealers[id].price}</td>`;
+                    priceList.appendChild(row);
+                }
+            });
+        } else {
+            document.querySelector(".container").innerHTML = "<h2>Dealer Not Found</h2>";
+        }
+    </script>
+</body>
+</html>
